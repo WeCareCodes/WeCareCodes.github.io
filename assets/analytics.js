@@ -1,13 +1,28 @@
 /* Goodsvalu 公司網站追蹤：GA4 + Google Ads（只用在公司頁面，App 子站不載入）
- * 只要改這裡的三個值；還是 placeholder（含 XXXX）時整支腳本不做任何事。 */
+ * 只要改這裡的幾個值；還是 placeholder（含 XXXX）時該項不做任何事。 */
 (function () {
   var GA4_ID = 'G-HERCHT8155';         // GA4 評估 ID
   var ADS_ID = 'AW-18561450803';       // Google Ads 轉換 ID
   var ADS_LEAD_LABEL = 'yfjwCPq6trYdELOG5ZJF'; // 「Quote request」轉換動作的標籤
+  var UET_ID = '343295735';            // Microsoft UET Tag ID（Goodsvalu site）
 
   function ok(id) { return id && id.indexOf('XXXX') === -1; }
   var hasGA = ok(GA4_ID), hasAds = ok(ADS_ID);
   var hasLead = hasAds && ok(ADS_LEAD_LABEL);
+  var hasUet = ok(UET_ID);
+
+  // Microsoft UET 基礎碼（全站 pageLoad）；UET_ID 還是 XXXX 時不載入
+  if (hasUet) {
+    (function (w, d, t, r, u) {
+      var f, n, i;
+      w[u] = w[u] || [], f = function () {
+        var o = { ti: UET_ID }; o.q = w[u], w[u] = new UET(o), w[u].push('pageLoad');
+      }, n = d.createElement(t), n.src = r, n.async = 1,
+      n.onload = n.onreadystatechange = function () {
+        var st = this.readyState; st && st !== 'loaded' && st !== 'complete' || (f(), n.onload = n.onreadystatechange = null);
+      }, i = d.getElementsByTagName(t)[0], i.parentNode.insertBefore(n, i);
+    })(window, document, 'script', '//bat.bing.com/bat.js', 'uetq');
+  }
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -21,6 +36,7 @@
     } catch (e) { return; }
     if (hasLead) gtag('event', 'conversion', { send_to: ADS_ID + '/' + ADS_LEAD_LABEL });
     if (hasGA) gtag('event', 'generate_lead', { form: 'quote' });
+    if (hasUet && window.uetq) window.uetq.push('event', 'submit_lead', { event_category: 'lead', event_label: 'quote' });
   };
 
   if (!hasGA && !hasAds) return;
