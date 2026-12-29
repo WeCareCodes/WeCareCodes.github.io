@@ -4,7 +4,7 @@
   var GA4_ID = 'G-HERCHT8155';         // GA4 評估 ID
   var ADS_ID = 'AW-18561450803';       // Google Ads 轉換 ID
   var ADS_LEAD_LABEL = 'yfjwCPq6trYdELOG5ZJF'; // 「Quote request」轉換動作的標籤
-  var UET_ID = 'XXXXXXXX';              // Microsoft UET Tag ID（在 Microsoft Advertising 建立後貼上）
+  var UET_ID = '343295735';            // Microsoft UET Tag ID（Goodsvalu site）
 
   function ok(id) { return id && id.indexOf('XXXX') === -1; }
   var hasGA = ok(GA4_ID), hasAds = ok(ADS_ID);
